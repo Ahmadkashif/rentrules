@@ -1,0 +1,48 @@
+{
+ "state": "MN",
+ "signed": "2026-10-01",
+ "cash_price": 600,
+ "payment": 30,
+ "every": "two weeks",
+ "payments": 39,
+ "items": 1,
+ "first_period_days": 7,
+ "final_payment": 0,
+ "stated_total": 1170,
+ "stated_cost_of_lease_services": 570,
+ "fees": {
+  "initial": 0,
+  "delivery": 15,
+  "deposit": 25,
+  "late": 5,
+  "late_after_business_days": 2,
+  "pickup": 7,
+  "pickups_allowed": 3,
+  "reinstatement": 5,
+  "damage_waiver": 2.5,
+  "early_end": 0
+ },
+ "buyouts": [
+  {
+   "after": 10,
+   "price": 522
+  }
+ ],
+ "reinstate_days": 60,
+ "says": [
+  "total_of_payments",
+  "payment_schedule",
+  "cost_of_lease_services",
+  "first_payment",
+  "no_ownership_until_paid",
+  "extra_charges",
+  "loss_liability",
+  "waiver_optional",
+  "item_description",
+  "purchase_option",
+  "cash_price",
+  "lessee_rights"
+ ],
+ "clauses": [],
+ "name": "Sofa, weekly"
+}
