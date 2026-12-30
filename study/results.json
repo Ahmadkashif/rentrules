@@ -1,0 +1,121 @@
+{
+ "hand_written": {
+  "cases": 44,
+  "bad": 34,
+  "good": 10,
+  "same_sections": 44,
+  "misses": [],
+  "rentrules": {
+   "bad_caught": 34,
+   "good_wrongly_flagged": 0
+  },
+  "the other state's rules": {
+   "bad_caught": 34,
+   "good_wrongly_flagged": 10
+  },
+  "only: total over twice the cash price": {
+   "bad_caught": 2,
+   "good_wrongly_flagged": 2
+  }
+ },
+ "at_limits": {
+  "MN fees.late": {
+   "tries": 300,
+   "right": 300
+  },
+  "MN fees.delivery": {
+   "tries": 300,
+   "right": 300
+  },
+  "MN fees.deposit": {
+   "tries": 300,
+   "right": 300
+  },
+  "MN fees.damage_waiver": {
+   "tries": 300,
+   "right": 300
+  },
+  "MN final_payment": {
+   "tries": 300,
+   "right": 300
+  },
+  "MN fees.early_end": {
+   "tries": 300,
+   "right": 300
+  },
+  "MN buyouts": {
+   "tries": 300,
+   "right": 300
+  },
+  "MN fees.pickup": {
+   "tries": 300,
+   "right": 300
+  },
+  "MN fees.reinstatement": {
+   "tries": 300,
+   "right": 300
+  },
+  "IA fees.late": {
+   "tries": 300,
+   "right": 300
+  },
+  "IA fees.delivery": {
+   "tries": 300,
+   "right": 300
+  },
+  "IA fees.initial": {
+   "tries": 300,
+   "right": 300
+  },
+  "IA final_payment": {
+   "tries": 300,
+   "right": 300
+  },
+  "IA fees.early_end": {
+   "tries": 300,
+   "right": 300
+  },
+  "IA buyouts": {
+   "tries": 300,
+   "right": 300
+  },
+  "IA fees.pickup": {
+   "tries": 300,
+   "right": 300
+  },
+  "IA fees.reinstatement": {
+   "tries": 300,
+   "right": 300
+  },
+  "IA cash_price": {
+   "tries": 300,
+   "right": 300
+  }
+ },
+ "carried_over": {
+  "IA contract in MN": [
+   {
+    "section": "325F.91, subd. 3",
+    "about": "Security deposit",
+    "found": "Security deposit is $50.00, the most allowed is $0.00"
+   }
+  ],
+  "MN contract in IA": [
+   {
+    "section": "537.3608(2)",
+    "about": "Early purchase price",
+    "found": "Early purchase price is $561.00, the most allowed is $525.00 after 10 payments"
+   },
+   {
+    "section": "537.3612(2)",
+    "about": "Delivery charge",
+    "found": "Delivery charge is $15.00, the most allowed is $10.00"
+   },
+   {
+    "section": "537.3612(4)",
+    "about": "Late charge",
+    "found": "Late charge is $3.00, the most allowed is $3.00. It starts after 2 business days, the least allowed is 3"
+   }
+  ]
+ }
+}

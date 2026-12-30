@@ -1,0 +1,649 @@
+{
+ "base": {
+  "MN": {
+   "state": "MN",
+   "signed": "2026-10-01",
+   "cash_price": 600,
+   "payment": 15,
+   "every": "week",
+   "payments": 78,
+   "items": 1,
+   "first_period_days": 7,
+   "final_payment": 0,
+   "stated_total": 1170,
+   "stated_cost_of_lease_services": 570,
+   "fees": {
+    "initial": 0,
+    "delivery": 15,
+    "deposit": 0,
+    "late": 3,
+    "late_after_business_days": 2,
+    "pickup": 7,
+    "pickups_allowed": 3,
+    "reinstatement": 5,
+    "damage_waiver": 1.5,
+    "early_end": 0
+   },
+   "buyouts": [
+    {
+     "after": 10,
+     "price": 561
+    },
+    {
+     "after": 40,
+     "price": 313.5
+    }
+   ],
+   "reinstate_days": 60,
+   "reinstate_days_after_60_percent": 180,
+   "says": [
+    "total_of_payments",
+    "payment_schedule",
+    "cost_of_lease_services",
+    "first_payment",
+    "no_ownership_until_paid",
+    "extra_charges",
+    "loss_liability",
+    "waiver_optional",
+    "item_description",
+    "purchase_option",
+    "cash_price",
+    "lessee_rights"
+   ],
+   "clauses": []
+  },
+  "IA": {
+   "state": "IA",
+   "signed": "2026-10-01",
+   "cash_price": 600,
+   "payment": 15,
+   "every": "week",
+   "payments": 78,
+   "items": 1,
+   "first_period_days": 7,
+   "final_payment": 0,
+   "stated_total": 1170,
+   "fees": {
+    "initial": 10,
+    "delivery": 0,
+    "deposit": 50,
+    "late": 3,
+    "late_after_business_days": 3,
+    "pickup": 7,
+    "pickups_allowed": 3,
+    "reinstatement": 5,
+    "early_end": 0
+   },
+   "buyouts": [
+    {
+     "after": 10,
+     "price": 525
+    },
+    {
+     "after": 40,
+     "price": 300
+    }
+   ],
+   "reinstate_days": 60,
+   "says": [
+    "total_of_payments",
+    "payment_schedule",
+    "first_payment",
+    "no_ownership_until_paid",
+    "extra_charges",
+    "item_description",
+    "purchase_option",
+    "cash_price",
+    "notice_to_lessee"
+   ],
+   "clauses": []
+  }
+ },
+ "cases": [
+  {
+   "state": "MN",
+   "what": "nothing changed",
+   "change": {},
+   "breaks": []
+  },
+  {
+   "state": "MN",
+   "what": "deposit of $25",
+   "change": {
+    "fees.deposit": 25
+   },
+   "breaks": [
+    "325F.91, subd. 3"
+   ]
+  },
+  {
+   "state": "MN",
+   "what": "late charge $3.50 on a $15 payment",
+   "change": {
+    "fees.late": 3.5
+   },
+   "breaks": [
+    "325F.91, subd. 1(4)"
+   ]
+  },
+  {
+   "state": "MN",
+   "what": "late charge $4 on an $80 monthly payment, exactly 5%",
+   "change": {
+    "every": "month",
+    "payment": 80,
+    "payments": 18,
+    "stated_total": 1440,
+    "stated_cost_of_lease_services": 840,
+    "fees.late": 4,
+    "fees.late_after_business_days": 3,
+    "buyouts": [
+     {
+      "after": 6,
+      "price": 528
+     }
+    ]
+   },
+   "breaks": []
+  },
+  {
+   "state": "MN",
+   "what": "monthly lease, late charge after 2 business days",
+   "change": {
+    "every": "month",
+    "payment": 80,
+    "payments": 18,
+    "stated_total": 1440,
+    "stated_cost_of_lease_services": 840,
+    "fees.late": 4,
+    "buyouts": [
+     {
+      "after": 6,
+      "price": 528
+     }
+    ]
+   },
+   "breaks": [
+    "325F.91, subd. 1(4)"
+   ]
+  },
+  {
+   "state": "MN",
+   "what": "weekly lease, late charge after 1 business day",
+   "change": {
+    "fees.late_after_business_days": 1
+   },
+   "breaks": [
+    "325F.91, subd. 1(4)"
+   ]
+  },
+  {
+   "state": "MN",
+   "what": "delivery $20 for one item",
+   "change": {
+    "fees.delivery": 20
+   },
+   "breaks": [
+    "325F.91, subd. 3"
+   ]
+  },
+  {
+   "state": "MN",
+   "what": "delivery $30 for six items",
+   "change": {
+    "fees.delivery": 30,
+    "items": 6
+   },
+   "breaks": []
+  },
+  {
+   "state": "MN",
+   "what": "delivery $30 for five items",
+   "change": {
+    "fees.delivery": 30,
+    "items": 5
+   },
+   "breaks": [
+    "325F.91, subd. 3"
+   ]
+  },
+  {
+   "state": "MN",
+   "what": "home collection $8",
+   "change": {
+    "fees.pickup": 8
+   },
+   "breaks": [
+    "325F.91, subd. 3"
+   ]
+  },
+  {
+   "state": "MN",
+   "what": "home collection up to 4 times",
+   "change": {
+    "fees.pickups_allowed": 4
+   },
+   "breaks": [
+    "325F.91, subd. 3"
+   ]
+  },
+  {
+   "state": "MN",
+   "what": "reinstatement fee $10",
+   "change": {
+    "fees.reinstatement": 10
+   },
+   "breaks": [
+    "325F.90, subd. 2"
+   ]
+  },
+  {
+   "state": "MN",
+   "what": "reinstatement within 30 days only",
+   "change": {
+    "reinstate_days": 30
+   },
+   "breaks": [
+    "325F.90, subd. 1(2)"
+   ]
+  },
+  {
+   "state": "MN",
+   "what": "90 days to reinstate after paying over 60%",
+   "change": {
+    "reinstate_days_after_60_percent": 90
+   },
+   "breaks": [
+    "325F.90, subd. 1(2)"
+   ]
+  },
+  {
+   "state": "MN",
+   "what": "damage waiver $2 on a $15 payment",
+   "change": {
+    "fees.damage_waiver": 2
+   },
+   "breaks": [
+    "325F.95, subd. 2"
+   ]
+  },
+  {
+   "state": "MN",
+   "what": "early purchase at 60% of what is left",
+   "change": {
+    "buyouts": [
+     {
+      "after": 10,
+      "price": 612
+     }
+    ]
+   },
+   "breaks": [
+    "325F.93"
+   ]
+  },
+  {
+   "state": "MN",
+   "what": "early purchase below the formula",
+   "change": {
+    "buyouts": [
+     {
+      "after": 10,
+      "price": 400
+     }
+    ]
+   },
+   "breaks": []
+  },
+  {
+   "state": "MN",
+   "what": "only the second early purchase price is too high",
+   "change": {
+    "buyouts": [
+     {
+      "after": 10,
+      "price": 561
+     },
+     {
+      "after": 40,
+      "price": 320
+     }
+    ]
+   },
+   "breaks": [
+    "325F.93"
+   ]
+  },
+  {
+   "state": "MN",
+   "what": "$50 to own at the end",
+   "change": {
+    "final_payment": 50
+   },
+   "breaks": [
+    "325F.91, subd. 1(5)"
+   ]
+  },
+  {
+   "state": "MN",
+   "what": "charge for ending early",
+   "change": {
+    "fees.early_end": 25
+   },
+   "breaks": [
+    "325F.91, subd. 1(6)"
+   ]
+  },
+  {
+   "state": "MN",
+   "what": "stated total hides a payment",
+   "change": {
+    "stated_total": 1155,
+    "stated_cost_of_lease_services": 555
+   },
+   "breaks": [
+    "325F.86(a)"
+   ]
+  },
+  {
+   "state": "MN",
+   "what": "cost of lease services understated",
+   "change": {
+    "stated_cost_of_lease_services": 500
+   },
+   "breaks": [
+    "325F.86(c)"
+   ]
+  },
+  {
+   "state": "MN",
+   "what": "no cash price shown in the contract",
+   "change": {
+    "says": [
+     "total_of_payments",
+     "payment_schedule",
+     "cost_of_lease_services",
+     "first_payment",
+     "no_ownership_until_paid",
+     "extra_charges",
+     "loss_liability",
+     "waiver_optional",
+     "item_description",
+     "purchase_option",
+     "lessee_rights"
+    ]
+   },
+   "breaks": [
+    "325F.86(k)"
+   ]
+  },
+  {
+   "state": "MN",
+   "what": "no word on reinstatement rights",
+   "change": {
+    "says": [
+     "total_of_payments",
+     "payment_schedule",
+     "cost_of_lease_services",
+     "first_payment",
+     "no_ownership_until_paid",
+     "extra_charges",
+     "loss_liability",
+     "waiver_optional",
+     "item_description",
+     "purchase_option",
+     "cash_price"
+    ]
+   },
+   "breaks": [
+    "325F.86(l)"
+   ]
+  },
+  {
+   "state": "MN",
+   "what": "confession of judgment clause",
+   "change": {
+    "clauses": [
+     "confession_of_judgment"
+    ]
+   },
+   "breaks": [
+    "325F.91, subd. 1(1)"
+   ]
+  },
+  {
+   "state": "MN",
+   "what": "waiver of the renter's claims",
+   "change": {
+    "clauses": [
+     "waives_defenses"
+    ]
+   },
+   "breaks": [
+    "325F.91, subd. 1(3)"
+   ]
+  },
+  {
+   "state": "MN",
+   "what": "payments come to three times the cash price",
+   "change": {
+    "payment": 15,
+    "payments": 120,
+    "stated_total": 1800,
+    "stated_cost_of_lease_services": 1200,
+    "buyouts": [
+     {
+      "after": 20,
+      "price": 825
+     }
+    ]
+   },
+   "breaks": []
+  },
+  {
+   "state": "IA",
+   "what": "nothing changed",
+   "change": {},
+   "breaks": []
+  },
+  {
+   "state": "IA",
+   "what": "payments come to 2.25 times the cash price",
+   "change": {
+    "payments": 90,
+    "stated_total": 1350
+   },
+   "breaks": [
+    "537.3608(1)"
+   ]
+  },
+  {
+   "state": "IA",
+   "what": "payments come to exactly twice the cash price",
+   "change": {
+    "payments": 80,
+    "stated_total": 1200
+   },
+   "breaks": []
+  },
+  {
+   "state": "IA",
+   "what": "early purchase priced by Minnesota's formula",
+   "change": {
+    "buyouts": [
+     {
+      "after": 10,
+      "price": 561
+     }
+    ]
+   },
+   "breaks": [
+    "537.3608(2)"
+   ]
+  },
+  {
+   "state": "IA",
+   "what": "starting fee $15",
+   "change": {
+    "fees.initial": 15
+   },
+   "breaks": [
+    "537.3612(1)"
+   ]
+  },
+  {
+   "state": "IA",
+   "what": "starting fee and delivery fee",
+   "change": {
+    "fees.delivery": 10
+   },
+   "breaks": [
+    "537.3612(2)"
+   ]
+  },
+  {
+   "state": "IA",
+   "what": "delivery $15 for one item, no starting fee",
+   "change": {
+    "fees.initial": 0,
+    "fees.delivery": 15
+   },
+   "breaks": [
+    "537.3612(2)"
+   ]
+  },
+  {
+   "state": "IA",
+   "what": "delivery $25 for six items, no starting fee",
+   "change": {
+    "fees.initial": 0,
+    "fees.delivery": 25,
+    "items": 6
+   },
+   "breaks": []
+  },
+  {
+   "state": "IA",
+   "what": "weekly late charge $5",
+   "change": {
+    "fees.late": 5
+   },
+   "breaks": [
+    "537.3612(4)"
+   ]
+  },
+  {
+   "state": "IA",
+   "what": "two-week lease, late charge after 2 business days",
+   "change": {
+    "every": "two weeks",
+    "payment": 30,
+    "payments": 39,
+    "fees.late_after_business_days": 2,
+    "buyouts": [
+     {
+      "after": 10,
+      "price": 450
+     }
+    ]
+   },
+   "breaks": [
+    "537.3612(4)"
+   ]
+  },
+  {
+   "state": "IA",
+   "what": "monthly late charge $5 after 5 business days",
+   "change": {
+    "every": "month",
+    "payment": 65,
+    "payments": 18,
+    "fees.late": 5,
+    "fees.late_after_business_days": 5,
+    "buyouts": [
+     {
+      "after": 6,
+      "price": 405
+     }
+    ]
+   },
+   "breaks": []
+  },
+  {
+   "state": "IA",
+   "what": "last payment three times the usual",
+   "change": {
+    "final_payment": 45
+   },
+   "breaks": [
+    "537.3610"
+   ]
+  },
+  {
+   "state": "IA",
+   "what": "last payment twice the usual",
+   "change": {
+    "final_payment": 30
+   },
+   "breaks": []
+  },
+  {
+   "state": "IA",
+   "what": "reinstatement within 45 days only",
+   "change": {
+    "reinstate_days": 45
+   },
+   "breaks": [
+    "537.3616(1)"
+   ]
+  },
+  {
+   "state": "IA",
+   "what": "charge for ending early",
+   "change": {
+    "fees.early_end": 20
+   },
+   "breaks": [
+    "537.3611(2)"
+   ]
+  },
+  {
+   "state": "IA",
+   "what": "no notice above the signature",
+   "change": {
+    "says": [
+     "total_of_payments",
+     "payment_schedule",
+     "first_payment",
+     "no_ownership_until_paid",
+     "extra_charges",
+     "item_description",
+     "purchase_option",
+     "cash_price"
+    ]
+   },
+   "breaks": [
+    "537.3606(6)"
+   ]
+  },
+  {
+   "state": "IA",
+   "what": "deposit taken but not disclosed",
+   "change": {
+    "says": [
+     "total_of_payments",
+     "payment_schedule",
+     "no_ownership_until_paid",
+     "extra_charges",
+     "item_description",
+     "purchase_option",
+     "cash_price",
+     "notice_to_lessee"
+    ]
+   },
+   "breaks": [
+    "537.3605(3)"
+   ]
+  }
+ ]
+}

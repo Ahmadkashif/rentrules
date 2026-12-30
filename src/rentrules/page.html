@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>rentrules</title>
+<style>
+:root{--ink:#22261f;--soft:#5c6356;--line:#cfd6c6;--tag:#ffd83d;--bad:#b3261e;--good:#1f6b3a;--ask:#7a5200}
+*{box-sizing:border-box}body{margin:0;background:#fff;color:var(--ink);font:16px/1.5 "Trebuchet MS","Fira Sans",Ubuntu,sans-serif}
+main{max-width:1060px;margin:0 auto;padding:32px 16px 56px}h1{font-size:clamp(28px,4.4vw,44px);line-height:1.1;margin:0 0 10px;max-width:17em;letter-spacing:-.015em}
+p{margin:0 0 10px;max-width:44em}.soft{color:var(--soft)}
+nav{display:flex;flex-wrap:wrap;gap:8px;margin:24px 0 18px}button{font:inherit;color:inherit;background:#fff;border:1px solid var(--ink);border-radius:5px;padding:7px 13px;cursor:pointer}
+button[aria-pressed=true]{background:var(--ink);color:#fff}button:focus-visible,summary:focus-visible{outline:3px solid var(--bad);outline-offset:2px}
+.two{display:grid;grid-template-columns:290px minmax(0,1fr);gap:36px;align-items:start}
+.tag{background:var(--tag);border-radius:5px;padding:18px 18px 14px;position:relative}.tag:before{content:"";position:absolute;top:12px;right:14px;width:15px;height:15px;border-radius:50%;background:#fff}
+.tag h2{font-size:17px;margin:0 24px 8px 0}.tag .pay{font-size:46px;line-height:1;font-weight:700;letter-spacing:-.03em}.tag .per{margin:2px 0 14px}
+dl{margin:0;display:grid;grid-template-columns:1fr auto;gap:3px 12px;font-size:15px}dd{margin:0;text-align:right;font-variant-numeric:tabular-nums}dl .sum{font-weight:700;border-top:2px solid var(--ink);padding-top:4px;margin-top:4px}
+.state{display:flex;gap:8px;margin-bottom:12px}#verdict{font-size:22px;line-height:1.3;margin-bottom:6px}#verdict b{color:var(--bad)}#verdict b.ok{color:var(--good)}
+.r{border-top:1px solid var(--line);padding:12px 0}.r h3{font-size:17px;margin:0;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}.r h3 span{font-size:14px;font-weight:400}
+.breaks span{color:var(--bad)}.unclear span,.not span{color:var(--ask)}.r p{margin:2px 0 4px}q{display:block;color:var(--soft);font-size:15px;max-width:48em}
+details{border-top:1px solid var(--line);padding:12px 0}summary{cursor:pointer}details li{margin:3px 0}
+table{border-collapse:collapse;width:100%;max-width:680px;font-variant-numeric:tabular-nums}th,td{text-align:right;padding:8px 0 8px 12px;border-bottom:1px solid var(--line);font-weight:400}th:first-child,td:first-child{text-align:left;padding-left:0}thead th{color:var(--soft);font-size:15px}
+section{margin-top:44px}section h2{font-size:22px;margin:0 0 6px}footer{margin-top:36px;font-size:14px;color:var(--soft)}
+@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr);gap:22px}}
+</style></head><body><main>
+<h1>Does this rent-to-own deal follow the law?</h1>
+<p class="soft">Pick a deal and a state. The same contract can be fine in one and break the rules in the other. These deals are made up; the rules are real.</p>
+<nav id="deals" aria-label="Deals"></nav>
+<div class="two"><div class="tag" id="tag"></div><div><div class="state" id="states"></div><div aria-live="polite"><p id="verdict"></p></div><div id="rules"></div></div></div>
+<section><h2>How it was tested</h2><p id="test"></p><table id="score"></table></section>
+<footer>Rules read on 2026-12-31 from the Minnesota Revisor of Statutes and the Iowa Legislature. Court rulings are not checked. Not legal advice.</footer>
+</main><script>
+const D=/*DATA*/null,$=i=>document.getElementById(i),usd=x=>"$"+Number(x).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2}),STATE={MN:"Minnesota",IA:"Iowa"};let deal=1,st="MN";
+const esc=s=>s.replace(/&/g,"&amp;").replace(/</g,"&lt;"),h=D.study.hand_written;
+function draw(){const a=D.rows[deal].agreement,r=D.rows[deal].results[st],f=a.fees,bad=r.rules.filter(x=>x.answer=="breaks"),odd=r.rules.filter(x=>x.answer!="ok"),ok=r.rules.filter(x=>x.answer=="ok");
+$("deals").innerHTML=D.rows.map((x,i)=>`<button data-i="${i}" aria-pressed="${i==deal}">${x.agreement.name}</button>`).join("");
+$("states").innerHTML=Object.keys(STATE).map(s=>`<button data-s="${s}" aria-pressed="${s==st}">${STATE[s]}</button>`).join("");
+const rows=[["Payments",a.payments],["Cash price",usd(a.cash_price)],["Starting fee",usd(f.initial)],["Delivery",usd(f.delivery)],["Deposit",usd(f.deposit)],["Late charge",usd(f.late)],...(f.damage_waiver==null?[]:[["Damage waiver, each time",usd(f.damage_waiver)]]),[`Buy after ${a.buyouts[0].after} payments`,usd(a.buyouts[0].price)]];
+$("tag").innerHTML=`<h2>${a.name}</h2><div class="pay">${usd(a.payment)}</div><div class="per">every ${a.every}</div><dl>${rows.map(([k,v])=>`<dt>${k}</dt><dd>${v}</dd>`).join("")}<dt class="sum">All payments</dt><dd class="sum">${usd(a.stated_total)}</dd></dl>`;
+$("verdict").innerHTML=(bad.length?`In ${STATE[st]} this deal <b>breaks ${bad.length} rule${bad.length>1?"s":""}</b>.`:`In ${STATE[st]} this deal <b class="ok">breaks none</b> of the rules checked.`);
+$("rules").innerHTML=odd.map(x=>`<div class="r ${x.answer.split(" ")[0]}"><h3>${x.about}<span>${{breaks:"Breaks the rule",unclear:"The law does not say","not stated":"Not in the contract data"}[x.answer]}</span></h3><p>${esc(x.found)}.</p><q>${esc(x.quote)}</q><small class="soft">${x.section}</small></div>`).join("")+`<details><summary>${ok.length} rules are met</summary><ul>${ok.map(x=>`<li>${x.about} <small class="soft">${x.section}</small></li>`).join("")}</ul></details><p class="soft">${esc(r.note)}</p>`}
+$("deals").onclick=e=>{const b=e.target.closest("button");if(b){deal=+b.dataset.i;draw();$("deals").children[deal].focus()}};
+$("states").onclick=e=>{const b=e.target.closest("button");if(b){st=b.dataset.s;draw();$("states").querySelector("[aria-pressed=true]").focus()}};
+$("test").textContent=`${h.cases} small changes to a clean contract, with the expected answer written by hand from the law: ${h.bad} break a rule and ${h.good} do not. rentrules named the right section in ${h.same_sections}. The same person wrote the rules and the cases, so this shows they agree, not that a lawyer would.`;
+$("score").innerHTML="<thead><tr><th>Checker</th><th>Bad deals caught</th><th>Good deals wrongly flagged</th></tr></thead><tbody>"+[["rentrules","rentrules"],["the other state's rules","The other state's rules"],["only: total over twice the cash price","Only: total over twice the cash price"]].map(([k,n])=>`<tr><td>${n}</td><td>${h[k].bad_caught} of ${h.bad}</td><td>${h[k].good_wrongly_flagged} of ${h.good}</td></tr>`).join("")+"</tbody>";draw();
+</script></body></html>
